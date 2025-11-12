@@ -11,17 +11,14 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableParallel, RunnablePassthrough
-from langchain_community.document_loaders import PyPDFium2Loader  # <-- change loader
+from langchain_community.document_loaders import PyPDFium2Loader  
 
-# -------------------------------
+
 # Load ENV
-# -------------------------------
 load_dotenv()
 groq_api_key_env = os.getenv("GROQ_API_KEY")
 
-# -------------------------------
 # Streamlit UI
-# -------------------------------
 st.set_page_config(page_title="📄 Groq PDF Chatbot", layout="wide")
 st.title("🤖 PDF Q&A Chatbot (Groq + LangChain + RAG)")
 st.write("Upload a PDF and ask questions with conversational memory.")
@@ -42,9 +39,7 @@ if not groq_api_key:
 if "history" not in st.session_state:
     st.session_state.history = []
 
-# -------------------------------
 # PDF Processing
-# -------------------------------
 if pdf:
 
     with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:
@@ -107,3 +102,4 @@ if pdf:
 
 else:
     st.info("👈 Upload a PDF to begin.")
+
